@@ -1,0 +1,111 @@
+{% extends 'shop_base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Strong, Deep Color Accent Header Section -->
+<div class="hero-wrap hero-bread bg-primary" style="padding: 3.5em 0 !important;">
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-center justify-content-center">
+      <div class="col-md-9 text-center">
+        <p class="breadcrumbs" style="font-family: 'Amatic SC', cursive; font-size: 30px; color: #fff; margin-bottom: 5px; letter-spacing: 1px;">
+          <span>Fresh &amp; Organic Market</span>
+        </p>
+        <h1 class="mb-0 text-white" style="font-size: 38px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; font-family: 'Poppins', sans-serif;">
+          Account Authentication
+        </h1>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Premium Split Content Login Container -->
+<section class="ftco-section bg-light" style="padding: 5em 0;">
+  <div class="container">
+    <div class="row no-gutters justify-content-center shadow-lg rounded overflow-hidden" style="box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important;">
+      
+      <!-- Left Side Image Column (Brings color and life from your static files) -->
+      <div class="col-md-5 d-none d-md-flex align-items-stretch" style="background-image: url('{% static "main/images/bg_1.jpg" %}'); background-size: cover; background-position: center center; position: relative;">
+        <div class="overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #82ae46; opacity: 0.25;"></div>
+        <div class="w-100 p-5 d-flex align-items-end position-relative" style="z-index: 2;">
+          <div class="text-white mb-3">
+            <span class="subheading" style="font-family: 'Amatic SC', cursive; font-size: 32px; color: #fff; display: block;">100% Fresh Ingredients</span>
+            <h3 class="text-white font-weight-bold" style="font-size: 24px; font-family: 'Poppins', sans-serif;">DANA MARKET</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side Clean Form Column -->
+      <div class="col-md-7 col-lg-6 bg-white p-5 d-flex align-items-center">
+        <div class="w-100">
+          
+          <div class="mb-4">
+            <h3 class="font-weight-bold text-dark" style="font-family: 'Poppins', sans-serif; font-size: 26px; letter-spacing: -0.5px;">Welcome Back</h3>
+            <p style="color: #666; font-size: 14px;">Log in to track orders, manage your basket, and access quick checkout.</p>
+          </div>
+
+          <form method="POST" action="">
+            {% csrf_token %}
+
+            <!-- High-Contrast Crimson Error Box -->
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger p-3 mb-4 rounded border-0" style="background-color: #fce8e6; color: #a94442; font-size: 14px; border-left: 4px solid #d9534f !important;">
+                {% for error in form.non_field_errors %}
+                  <p class="mb-0 font-weight-bold"><span class="ion-ios-alert mr-2"></span>{{ error }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <!-- Username Field -->
+            <div class="form-group mb-4">
+              <label for="id_username" style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; color: #222; font-family: 'Poppins', sans-serif; display: block; margin-bottom: 8px;">
+                Username or Email
+              </label>
+              {{ form.username }}
+              {% if form.username.errors %}
+                <small class="text-danger font-weight-bold d-block mt-1" style="font-size: 12px;">{{ form.username.errors|striptags }}</small>
+              {% endif %}
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group mb-4">
+              <label for="id_password" style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; color: #222; font-family: 'Poppins', sans-serif; display: block; margin-bottom: 8px;">
+                Password
+              </label>
+              {{ form.password }}
+              {% if form.password.errors %}
+                <small class="text-danger font-weight-bold d-block mt-1" style="font-size: 12px;">{{ form.password.errors|striptags }}</small>
+              {% endif %}
+            </div>
+
+            <!-- Hidden redirect mechanism -->
+            {% if request.GET.next %}
+              <input type="hidden" name="next" value="{{ request.GET.next }}">
+            {% endif %}
+
+            <!-- Heavy Accent Action Button -->
+            <div class="form-group mt-4 pt-2">
+              <button type="submit" class="btn btn-primary py-3 px-4 w-100 text-uppercase text-white font-weight-bold" style="border-radius: 6px; font-size: 14px; letter-spacing: 1.5px; height: 54px; background: #82ae46 !important; border-color: #82ae46 !important; box-shadow: 0 4px 12px rgba(130,174,70,0.2);">
+                Sign In To System
+              </button>
+            </div>
+          </form>
+
+          <!-- Links with Strong Visual Hierarchies -->
+          <hr style="border-top: 1px solid #eee; margin: 2em 0 1.5em 0;">
+          <div class="d-flex justify-content-between align-items-center" style="font-size: 14px;">
+            <span class="text-muted">New Customer?</span>
+            <a href="#" class="font-weight-bold" style="color: #82ae46; text-decoration: none; border-bottom: 2px solid #82ae46;">
+              Join Dana Market
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Bottom Layout Buffer Spacing -->
+<div class="py-4 bg-light"></div>
+{% endblock content %}
